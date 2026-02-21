@@ -15,6 +15,9 @@
 //═════════════════════════════════════════════════════════════════════════════════
 
 
+// ---------------------
+#include "include/ainr/core/signal_handler.hpp"
+// --------------------
 #include <array>
 #include <chrono>
 #include <cstdio>
@@ -23,10 +26,11 @@
 
 
 int main() {
+    using namespace ainr;
 
     // handle signal: SIGINT/SIGTERM
+    SignalHandler::install();
 
-    
 }
 
 

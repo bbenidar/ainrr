@@ -31,7 +31,12 @@ namespace ainr {
 class SignalHandler {
     public:
     static void install() noexcept {
-        
+        struct sigaction sa{};
+        sa.sa_handler = &handle;
+        sa.sa_flags = SA_RESTART;
+        sigemptyset(&sa.sa_mask);
+        sigaction(SIGINT,  &sa, nullptr);
+        sigaction(SIGTERM, &sa, nullptr);
     }
 
     private:
